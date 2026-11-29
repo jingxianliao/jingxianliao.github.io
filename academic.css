@@ -217,11 +217,14 @@ html[lang="zh-CN"] .route .figure-frame img{height:100%}
 .mentor a{margin-left:.22rem}
 
 .figure-dialog{border:1px solid #e0ddca;border-radius:13px;padding:0;width:min(1000px,calc(100% - 2rem));max-height:92vh;background:#fff;color:var(--ink);box-shadow:0 26px 70px #0b282c66}
+.figure-dialog{max-height:92dvh;overscroll-behavior:contain}
 .figure-dialog::backdrop{background:#20392cac}
 .dialog-header{position:sticky;z-index:1;top:0;display:flex;align-items:start;justify-content:space-between;gap:.8rem;padding:.85rem 1.05rem;background:#fff;border-bottom:1px solid var(--line)}
 .dialog-header h2{font-family:var(--sans);font-size:1.15rem;font-weight:680}
-.close-dialog{margin:0;flex-shrink:0;white-space:nowrap;border:1px solid #96b1a9;background:white;border-radius:4px;padding:.24rem .6rem;color:var(--link);font-weight:650}
+.close-dialog{margin:0;min-height:44px;flex-shrink:0;white-space:nowrap;border:1px solid #96b1a9;background:white;border-radius:4px;padding:.24rem .6rem;color:var(--link);font-weight:650}
 .dialog-content{padding:1rem}
+.dialog-image{display:block;width:auto;height:auto;max-width:100%;max-height:74vh;max-height:74dvh;margin-inline:auto;object-fit:contain}
+[data-figure-preview][aria-haspopup="dialog"]{cursor:zoom-in}
 .dialog-content .figure-frame{border-radius:7px;min-height:0}
 .dialog-content .figure-frame img{height:auto;max-height:74vh;min-width:0}
 .dialog-content .figure-frame.paper-frame{aspect-ratio:auto}

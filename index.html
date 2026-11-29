@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://jingxianliao.github.io/">
   <title>Scientific Machine Learning and Control · Jingxian Liao</title>
   <link rel="canonical" href="https://jingxianliao.github.io/">
-  <link rel="stylesheet" href="academic.css?v=lift-20261126">
-  <script src="academic.js?v=pages-20261126" defer></script>
+  <link rel="stylesheet" href="academic.css?v=image-viewer-20261129">
+  <script src="academic.js?v=image-viewer-20261129" defer></script>
 </head>
 <body id="top" data-page="about" data-title-zh="科学机器学习与控制 · 廖静娴">
   <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
@@ -38,9 +38,9 @@
   <main id="main">
     <section class="about" id="about" aria-labelledby="about-name">
       <div class="shell hero">
-        <figure class="hero-portrait">
+        <a class="hero-portrait" href="assets/jingxian-liao-portrait.webp" data-figure-preview aria-label="Enlarge portrait of Jingxian Liao" data-label-zh="放大廖静娴的照片">
           <img src="assets/jingxian-liao-portrait.webp" width="1200" height="800" fetchpriority="high" alt="Jingxian Liao speaking at an academic event" data-alt-zh="廖静娴在学术活动中发言">
-        </figure>
+        </a>
         <div class="hero-copy">
           <p class="hero-role" data-zh="博士后 · 助理研究员">Postdoctoral Fellow and Assistant Researcher</p>
           <h1 id="about-name" data-zh="廖静娴">Jingxian Liao</h1>
@@ -98,16 +98,16 @@
         <div class="lift-pair">
           <figure class="lift-card">
             <figcaption><h4 data-zh="对称翼型">Symmetric airfoil</h4></figcaption>
-            <a class="lift-chart" href="assets/aerokan-lift-symmetric.png" target="_blank" rel="noopener">
-              <img src="assets/aerokan-lift-symmetric.png" width="1167" height="684" loading="lazy" decoding="async" alt="Enlarge the comparison of predicted lift curves and wind tunnel measurements for NACA 0012 at a Reynolds number of 360,000" data-alt-zh="放大查看 NACA 0012 在雷诺数 360,000 下的升力预测曲线和风洞数据">
+            <a class="lift-chart" href="assets/aerokan-lift-symmetric.png" data-figure-preview aria-label="Enlarge the NACA 0012 lift comparison" data-label-zh="放大 NACA 0012 升力对比图">
+              <img src="assets/aerokan-lift-symmetric.png" width="1167" height="684" loading="lazy" decoding="async" alt="Predicted lift curves and wind tunnel measurements for NACA 0012 at a Reynolds number of 360,000" data-alt-zh="NACA 0012 在雷诺数 360,000 下的升力预测曲线和风洞数据">
             </a>
             <p class="lift-axis" data-zh="攻角 α（°）">Angle of attack α (°)</p>
             <p class="lift-result" data-zh="物理先验适用的 57 个工况中，AeroKAN 的平均绝对误差为 0.0246，较无先验 KAN 降低 24.8%。">Across 57 configurations for which the physical prior is valid, AeroKAN achieved a mean absolute error (MAE) of 0.0246, a 24.8% reduction relative to a KAN without the prior.</p>
           </figure>
           <figure class="lift-card">
             <figcaption><h4 data-zh="有弯度翼型">Cambered airfoil</h4></figcaption>
-            <a class="lift-chart" href="assets/aerokan-lift-cambered.png" target="_blank" rel="noopener">
-              <img src="assets/aerokan-lift-cambered.png" width="1167" height="576" loading="lazy" decoding="async" alt="Enlarge the comparison of predicted lift curves and wind tunnel measurements for NACA 2412 at a Reynolds number of 100,000" data-alt-zh="放大查看 NACA 2412 在雷诺数 100,000 下的升力预测曲线和风洞数据">
+            <a class="lift-chart" href="assets/aerokan-lift-cambered.png" data-figure-preview aria-label="Enlarge the NACA 2412 lift comparison" data-label-zh="放大 NACA 2412 升力对比图">
+              <img src="assets/aerokan-lift-cambered.png" width="1167" height="576" loading="lazy" decoding="async" alt="Predicted lift curves and wind tunnel measurements for NACA 2412 at a Reynolds number of 100,000" data-alt-zh="NACA 2412 在雷诺数 100,000 下的升力预测曲线和风洞数据">
             </a>
             <p class="lift-axis" data-zh="攻角 α（°）">Angle of attack α (°)</p>
             <p class="lift-result" data-zh="11 种翼型的 23 个工况中，边函数结构编码组的平均绝对误差为 0.0566，较损失惩罚编码组的 0.0715 低 20.8%。">Across 23 configurations for 11 airfoils, MAE averaged 0.0566 for models that encode the prior in the edge functions and 0.0715 for models that encode it as a loss penalty, a reduction of 20.8%.</p>

@@ -144,24 +144,53 @@
   }
   revealTarget();
 
+  const previews = document.querySelectorAll(".figure-preview, .publication-preview, [data-figure-preview]");
+  if (!previews.length || typeof HTMLDialogElement === "undefined") return;
+
+  if (!document.querySelector(".figure-dialog")) {
+    document.body.insertAdjacentHTML("beforeend", `
+      <dialog class="figure-dialog" aria-labelledby="figure-title">
+        <div class="dialog-header">
+          <h2 id="figure-title"></h2>
+          <button class="close-dialog" type="button" autofocus></button>
+        </div>
+        <div class="dialog-content"></div>
+      </dialog>`);
+  }
   const dialog = document.querySelector(".figure-dialog");
-  if (!dialog) return;
   const dialogTitle = dialog.querySelector("h2");
   const dialogContent = dialog.querySelector(".dialog-content");
-  for (const trigger of document.querySelectorAll(".figure-preview, .publication-preview")) {
-    trigger.addEventListener("click", () => {
+  const closeButton = dialog.querySelector(".close-dialog");
+  let opener;
+  for (const trigger of previews) {
+    const visual = trigger.querySelector(".figure-frame, img");
+    if (!visual) continue;
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.addEventListener("click", event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || dialog.open) return;
+      event.preventDefault();
       const figure = trigger.closest("figure");
-      const frame = trigger.querySelector(".figure-frame");
-      if (!frame) return;
-      dialogTitle.textContent = figure.closest(".project, .paper").querySelector("h3").textContent;
-      dialogContent.replaceChildren(frame.cloneNode(true));
-      const notes = figure.querySelector(".detail-notes");
+      const caption = figure?.querySelector("figcaption");
+      const title = caption?.firstElementChild || caption || trigger.closest(".project, .paper")?.querySelector("h3");
+      dialogTitle.textContent = title?.textContent.trim() || trigger.querySelector("img")?.alt;
+      closeButton.textContent = language === "zh" ? "关闭" : "Close";
+      closeButton.setAttribute("aria-label", language === "zh" ? "关闭图片" : "Close figure");
+      const detail = visual.cloneNode(true);
+      if (detail.matches("img")) {
+        detail.classList.add("dialog-image");
+        detail.loading = "eager";
+      }
+      dialogContent.replaceChildren(detail);
+      const notes = figure?.querySelector(".detail-notes");
       if (notes) dialogContent.append(notes.cloneNode(true));
+      opener = trigger;
       dialog.showModal();
+      dialog.scrollTop = 0;
     });
   }
-  dialog.querySelector(".close-dialog").addEventListener("click", () => dialog.close());
+  closeButton.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
   });
+  dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
 })();
