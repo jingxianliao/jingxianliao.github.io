@@ -101,7 +101,8 @@ summary small { margin-left: .43rem; color: var(--muted); font-size: .85rem; fon
 .teaching-card { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr); gap: 1.2rem 2rem; padding: clamp(1.1rem, 2.5vw, 1.65rem); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 5px 9px 9px 5px; }
 .teaching-card h3 { font-size: clamp(1.26rem, 2.5vw, 1.7rem); }
 .teaching-meta { color: var(--link); font-weight: 690; font-size: .9rem; margin-bottom: .42rem; }
-.teaching-description { color: var(--body); margin-top: .55rem; max-width: 44rem; }
+.teaching-description { color: var(--body); margin-top: .55rem; }
+.teaching-card .teaching-description { max-width: 44rem; }
 .teaching-topics { border-left: 1px solid var(--line); padding-left: 1.4rem; }
 .teaching-topics h4 { margin-bottom: .3rem; color: var(--link); }
 .teaching-topics ul { padding-inline-start: 1rem; margin-block: 0; color: var(--body); }
