@@ -396,6 +396,8 @@ html[lang="zh-CN"] .page-heading h1 { letter-spacing: 0; }
 }
 .about .hero-portrait { justify-self: start; max-width: 345px; aspect-ratio: 4/5; }
 .about .hero-research { font-size: clamp(1.34rem, 2.55vw, 2rem); }
+html[lang="zh-CN"] .about .hero-research { font-size: clamp(1.34rem, 2.25vw, 1.75rem); }
+html[lang="zh-CN"] .hero-research span { display: inline-block; max-inline-size: 100%; text-wrap: balance; }
 .about .hero-description { max-width: 43rem; }
 .about .hero-description + .hero-description { margin-top: .78rem; }
 .about .hero-actions { gap: .48rem .65rem; }
